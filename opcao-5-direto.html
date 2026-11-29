@@ -95,6 +95,7 @@ h2{font-weight:600;font-size:clamp(30px,4vw,56px);line-height:1.02;letter-spacin
 .case:first-child .foto{flex:1;aspect-ratio:auto;min-height:320px}
 .case .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .case:hover .foto img{transform:scale(1.035)}
+.case .foto.inteira img{object-fit:contain;padding:6%}
 .case .txt{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px}
 .case .txt .mono{color:var(--cinza)}
 .case h3{font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.15}
@@ -228,16 +229,16 @@ footer .miolo{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap
 
   // só três cases
   const escolha=[
-    {id:'liga-padel', capa:'assets/casos/liga-padel/01.jpg', linha:'Identidade do evento, palco, campanha de inscrições e VT para a TV.'},
-    {id:'vai', capa:'assets/casos/vai/03.jpg', linha:'Marca, brandbook e campanha de lançamento para uma empresa de tecnologia.'},
-    {id:'grupo-excel', capa:'assets/casos/grupo-excel/01.jpg', linha:'A marca da maior fusão contábil de Balneário Camboriú.'}
+    {id:'liga-padel', capa:'assets/casos/liga-padel/01.jpg', pos:'62% 40%', linha:'Identidade do evento, palco, campanha de inscrições e VT para a TV.'},
+    {id:'vai', capa:'assets/casos/vai/03.jpg', inteira:true, linha:'Marca, brandbook e campanha de lançamento para uma empresa de tecnologia.'},
+    {id:'grupo-excel', capa:'assets/casos/grupo-excel/01.jpg', pos:'20% 15%', linha:'A marca da maior fusão contábil de Balneário Camboriú.'}
   ];
   const L=escolha.map(e=>porId[e.id]).filter(Boolean);
   const box=document.querySelector('[data-cases]');
   escolha.forEach(e=>{
     const c=porId[e.id]; if(!c) return;
     const b=document.createElement('button'); b.type='button'; b.className='case'; b.style.setProperty('--cor',c.cor);
-    b.innerHTML=`<div class="foto"><img src="${e.capa}" alt="${c.cliente} — ${c.projeto}" loading="lazy" style="object-position:${c.foco||'50% 50%'}"></div>
+    b.innerHTML=`<div class="foto${e.inteira?' inteira':''}"><img src="${e.capa}" alt="${c.cliente} — ${c.projeto}" loading="lazy" style="object-position:${e.pos||'50% 50%'}"></div>
       <div class="txt"><span class="mono">${c.frentes.join(' · ')}</span><h3>${c.cliente}</h3><p>${e.linha}</p><span class="ver">Ver o case</span></div>`;
     b.onclick=()=>abrirCaso(L,L.indexOf(c),'grade');
     box.appendChild(b);

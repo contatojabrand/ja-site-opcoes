@@ -42,6 +42,7 @@
 .exemplo .foto{aspect-ratio:4/3;overflow:hidden;background:var(--cor)}
 .exemplo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .exemplo button:hover img{transform:scale(1.04)}
+.exemplo .foto.inteira img{object-fit:contain;padding:5%}
 .exemplo .leg{padding:12px 14px;font-size:14px;color:var(--cinza)}
 .exemplo .leg b{color:var(--texto);font-weight:500}
 .exemplo .btn{width:100%}
@@ -141,23 +142,23 @@
     {id:'branding', nome:'Branding', pitch:'A base de tudo: uma marca com cara própria e regras claras para a equipe usar sem depender de ninguém.',
      quem:'Empresa nova, fusão ou marca que cresceu e ficou com cara de pequena.',
      itens:['Logo e símbolo','Paleta de cores e tipografia','Tom de voz e manifesto','Manual de marca (brandbook)','Aplicações: papelaria, fachada, uniforme, redes'],
-     ex:{caso:'grupo-excel', img:'assets/casos/grupo-excel/02.jpg'}},
+     ex:{caso:'grupo-excel', img:'assets/casos/grupo-excel/02.jpg', inteira:true}},
     {id:'design', nome:'Design', pitch:'Material bonito e no padrão, toda semana, para as redes e para o papel.',
      quem:'Quem precisa de peças constantes e quer o feed e o impresso falando a mesma língua.',
      itens:['Posts, carrosséis e stories','Folder, catálogo e flyer','Apresentação comercial','Rótulo e embalagem','Banners e peças de ponto de venda'],
-     ex:{caso:'vai', img:'assets/casos/vai/06.jpg'}},
+     ex:{caso:'vai', img:'assets/casos/vai/06.jpg', pos:'50% 8%'}},
     {id:'publicidade', nome:'Publicidade', pitch:'Campanha para vender numa janela que tem data para fechar.',
      quem:'Lançamento, liquidação, inscrições, data comemorativa.',
      itens:['Conceito e linha criativa da campanha','Criativos para anúncio pago','Peças online e offline','Teaser e contagem regressiva','Ajuste dos criativos conforme o resultado'],
-     ex:{caso:'breton', img:'assets/casos/breton/01.jpg'}},
+     ex:{caso:'breton', img:'assets/casos/breton/01.jpg', inteira:true}},
     {id:'eventos', nome:'Eventos', pitch:'Do palco à divulgação: o evento com a cara da marca e gente na plateia.',
      quem:'Lançamentos, torneios, encontros e convenções.',
      itens:['Identidade visual do evento','Palco, backdrop e sinalização','Campanha de divulgação e inscrições','Cobertura em foto e vídeo','VT e conteúdo pós-evento'],
-     ex:{caso:'liga-padel', img:'assets/casos/liga-padel/02.jpg'}},
+     ex:{caso:'liga-padel', img:'assets/casos/liga-padel/02.jpg', pos:'50% 60%'}},
     {id:'sites', nome:'Sites', pitch:'Um endereço próprio que explica o que você faz e leva o cliente até o contato.',
      quem:'Quem ainda manda o cliente para o Instagram porque não tem site.',
      itens:['Site institucional','Página de venda ou de evento','Textos e fotos organizados','Rápido e bem feito no celular','Botão direto para o WhatsApp'],
-     ex:{caso:'liga-padel', img:'assets/casos/liga-padel/06.jpg'}}
+     ex:{caso:'liga-padel', img:'assets/casos/liga-padel/06.jpg', pos:'50% 0%'}}
   ];
   const C=window.JA_CASOS, porId=Object.fromEntries(C.map(c=>[c.id,c]));
   const box=document.querySelector('[data-servicos]');
@@ -168,7 +169,7 @@
       <div><span class="mono rot">${s.nome}</span><h2 id="t-${s.id}">${s.nome}</h2><p class="pitch">${s.pitch}</p><p class="quem"><b>Para quem</b>${s.quem}</p></div>
       <div class="recebe"><h3>O que você recebe</h3><ul>${s.itens.map(i=>`<li>${i}</li>`).join('')}</ul></div>
       <div class="exemplo">
-        ${c?`<button type="button" style="--cor:${c.cor}" aria-label="Ver o case ${c.cliente}"><div class="foto"><img src="${s.ex.img}" alt="${c.cliente} — ${c.projeto}" loading="lazy"></div><div class="leg">Exemplo: <b>${c.cliente}</b> · ${c.projeto}</div></button>`:''}
+        ${c?`<button type="button" style="--cor:${c.cor}" aria-label="Ver o case ${c.cliente}"><div class="foto${s.ex.inteira?' inteira':''}"><img style="object-position:${s.ex.pos||'50% 50%'}" src="${s.ex.img}" alt="${c.cliente} — ${c.projeto}" loading="lazy"></div><div class="leg">Exemplo: <b>${c.cliente}</b> · ${c.projeto}</div></button>`:''}
         <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento de ${s.nome}.">Orçamento de ${s.nome}</a>
       </div></div>`;
     if(c) sec.querySelector('.exemplo button').onclick=()=>abrirCaso([c],0,'grade');

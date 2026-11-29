@@ -12,7 +12,6 @@ window.JA_CLIENTES = [
   {nome:'Shopping Atlântico', seg:'Varejo'},
   {nome:'Milk Shake Hair', seg:'Cosméticos', caso:'milk-shake'},
   {nome:'SDR People', seg:'Vendas B2B', caso:'sdr-people'},
-  {nome:'Renova Bag', seg:'Agro', caso:'renova-bag'},
   {nome:'Breton', seg:'Mobiliário', caso:'breton'},
   {nome:'Terracota', seg:'Revestimentos', caso:'terracota'},
   {nome:'J Correa Advogados', seg:'Advocacia'},
