@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JA Brand — Marca, campanha, evento e site</title>
+<meta name="description" content="A JA Brand cuida da marca da sua empresa: identidade, design, publicidade, eventos e sites, com um time só.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="opcao-6.css">
+<style>
+/* abertura com o seletor */
+.abertura{padding-top:clamp(44px,8vh,96px);padding-bottom:clamp(56px,9vh,104px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px clamp(32px,5vw,88px);align-items:center}
+.abertura .mono{color:var(--limao)}
+.abertura h1{margin-top:18px;font-size:clamp(40px,5.6vw,84px);max-width:12ch}
+.abertura h1 span{color:var(--limao)}
+.abertura .sub{margin-top:22px;color:var(--cinza);font-size:clamp(16px,1.35vw,18px);max-width:470px}
+.abertura .acoes{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.seletor{background:var(--grafite);border:1px solid var(--linha);padding:26px clamp(18px,2.4vw,32px) 14px}
+.seletor h2{font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em}
+.seletor ul{list-style:none;margin-top:14px}
+.seletor a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:16px 0;border-top:1px solid var(--linha);text-decoration:none}
+.seletor a .q{font-size:clamp(16px,1.3vw,18px);font-weight:500}
+.seletor a .mono{grid-column:1;color:var(--cinza);font-size:11px}
+.seletor a .seta{grid-row:1/3;grid-column:2;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--linha);color:var(--limao);font-family:var(--mono);transition:background .2s,color .2s,border-color .2s}
+.seletor a:hover .seta,.seletor a:focus-visible .seta{background:var(--limao);color:#121212;border-color:var(--limao)}
+.seletor a:hover .q{color:var(--limao)}
+@media (max-width:900px){.abertura{grid-template-columns:1fr}}
+
+/* clientes em parede de logos */
+.parede{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));border-left:1px solid var(--linha);border-top:1px solid var(--linha)}
+.parede li{list-style:none;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);min-height:120px;padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:background .25s}
+.parede li:hover{background:var(--grafite)}
+.parede b{font-weight:600;font-size:clamp(18px,1.5vw,21px);letter-spacing:-.02em;line-height:1.15}
+.parede .mono{color:var(--cinza);font-size:11px;display:flex;align-items:center;gap:8px}
+.parede .mono i{width:8px;height:8px;border-radius:50%;background:var(--cor,#444);display:inline-block}
+@media (max-width:520px){.parede{grid-template-columns:1fr 1fr}.parede li{min-height:96px;padding:14px}}
+
+/* cases */
+.cases{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--grafite)}
+.case .foto{aspect-ratio:4/3;overflow:hidden;background:var(--cor)}
+.case .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.case:hover .foto img{transform:scale(1.04)}
+.case .txt{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case .txt .mono{color:var(--cinza);font-size:11px}
+.case h3{font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.case p{color:var(--cinza);font-size:15px;flex:1}
+.case .ver{margin-top:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--limao)}
+.case:focus-visible{outline:3px solid var(--limao);outline-offset:4px}
+@media (max-width:900px){.cases{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="opcao-6-comercial.html" aria-label="JA Brand — início"><span class="ic" data-icone></span>JA Brand</a>
+    <nav aria-label="Páginas">
+      <a href="opcao-6-servicos.html">Serviços</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#cases">Cases</a>
+    </nav>
+    <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a>
+  </div>
+</header>
+
+<main>
+  <div class="miolo abertura">
+    <div>
+      <p class="mono">JA Brand · agência de marca em SC</p>
+      <h1>Sua empresa com <span>cara de marca grande</span>.</h1>
+      <p class="sub">Identidade, redes, campanha, evento e site feitos pelo mesmo time. Você fala com uma pessoa só e a marca sai igual em todo lugar.</p>
+      <div class="acoes">
+        <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a>
+        <a class="btn vazado" href="opcao-6-servicos.html">Ver serviços</a>
+      </div>
+    </div>
+    <nav class="seletor" aria-labelledby="t-seletor">
+      <h2 id="t-seletor">Do que você precisa agora?</h2>
+      <ul>
+        <li><a href="opcao-6-servicos.html#branding"><span class="q">Uma marca nova ou renovada</span><span class="mono">Branding</span><span class="seta" aria-hidden="true">→</span></a></li>
+        <li><a href="opcao-6-servicos.html#design"><span class="q">Material para redes e impressos</span><span class="mono">Design</span><span class="seta" aria-hidden="true">→</span></a></li>
+        <li><a href="opcao-6-servicos.html#publicidade"><span class="q">Vender mais numa campanha</span><span class="mono">Publicidade</span><span class="seta" aria-hidden="true">→</span></a></li>
+        <li><a href="opcao-6-servicos.html#eventos"><span class="q">Fazer um evento acontecer</span><span class="mono">Eventos</span><span class="seta" aria-hidden="true">→</span></a></li>
+        <li><a href="opcao-6-servicos.html#sites"><span class="q">Um site que traga clientes</span><span class="mono">Sites</span><span class="seta" aria-hidden="true">→</span></a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="bloco" id="clientes" aria-labelledby="t-clientes">
+    <div class="miolo">
+      <div class="cab-secao">
+        <div><span class="mono">Clientes</span><h2 id="t-clientes">Marcas que já confiaram na JA.</h2></div>
+        <p>Do esporte à advocacia, do agro ao varejo: empresas de Santa Catarina que já passaram pelo nosso time.</p>
+      </div>
+      <ul class="parede" data-parede></ul>
+    </div>
+  </section>
+
+  <section class="bloco" id="cases" aria-labelledby="t-cases">
+    <div class="miolo">
+      <div class="cab-secao">
+        <div><span class="mono">Cases</span><h2 id="t-cases">Três trabalhos, três frentes.</h2></div>
+        <p>Um evento, uma marca e uma campanha B2B. Abra para ver as peças.</p>
+      </div>
+      <div class="cases" data-cases></div>
+    </div>
+  </section>
+
+  <section class="fecho" aria-labelledby="t-fecho">
+    <div class="miolo">
+      <h2 id="t-fecho">Conta o que você precisa.</h2>
+      <div>
+        <p>Identidade, campanha, evento ou site. A gente responde com um caminho claro, prazo e valor.</p>
+        <div class="acoes">
+          <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a>
+          <a class="email" href="mailto:contato.jabrand@gmail.com">contato.jabrand@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="miolo mono"><span>JA Brand · Branding · Design · Publicidade · Eventos · Sites</span><span>© 2026</span></div></footer>
+<div class="barra-cel"><a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a></div>
+
+<script src="marca/marca.js"></script>
+<script src="casos.js"></script>
+<script src="caso.js"></script>
+<script src="contato.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('[data-icone]').forEach(e=>e.innerHTML=window.JA_ICONE);
+  const C=window.JA_CASOS, porId=Object.fromEntries(C.map(c=>[c.id,c]));
+
+  const parede=document.querySelector('[data-parede]');
+  JA_CLIENTES.forEach(k=>{
+    const c=porId[k.caso], li=document.createElement('li');
+    li.innerHTML=`<b>${k.nome}</b><span class="mono"><i style="--cor:${c?c.cor:'#444'}"></i>${k.seg}</span>`;
+    parede.appendChild(li);
+  });
+
+  const escolha=[
+    {id:'liga-padel', capa:'assets/casos/liga-padel/01.jpg', linha:'Lançamento em palco, campanha de inscrições e VT para a TV.'},
+    {id:'vai', capa:'assets/casos/vai/03.jpg', linha:'Marca do zero, brandbook e peças de lançamento.'},
+    {id:'sdr-people', capa:'assets/casos/sdr-people/01.jpg', linha:'Apresentação comercial, evento e mídia paga B2B.'}
+  ];
+  const L=escolha.map(e=>porId[e.id]).filter(Boolean);
+  const box=document.querySelector('[data-cases]');
+  escolha.forEach(e=>{
+    const c=porId[e.id]; if(!c) return;
+    const b=document.createElement('button'); b.type='button'; b.className='case'; b.style.setProperty('--cor',c.cor);
+    b.innerHTML=`<div class="foto"><img src="${e.capa}" alt="${c.cliente} — ${c.projeto}" loading="lazy"></div>
+      <div class="txt"><span class="mono">${c.frentes.join(' · ')}</span><h3>${c.cliente}</h3><p>${e.linha}</p><span class="ver">Ver o case →</span></div>`;
+    b.onclick=()=>abrirCaso(L,L.indexOf(c),'grade');
+    box.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>

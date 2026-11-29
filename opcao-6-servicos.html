@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Serviços — JA Brand</title>
+<meta name="description" content="Branding, design, publicidade, eventos e sites. Veja o que a JA Brand entrega em cada frente e peça um orçamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="opcao-6.css">
+<style>
+.abertura{padding-top:clamp(44px,8vh,96px);padding-bottom:clamp(28px,5vh,48px)}
+.abertura .mono{color:var(--limao)}
+.abertura h1{margin-top:16px;font-size:clamp(38px,5.2vw,76px);max-width:16ch}
+.abertura p{margin-top:18px;color:var(--cinza);max-width:560px;font-size:clamp(16px,1.35vw,18px)}
+
+/* índice fixo das frentes */
+.indice{position:sticky;top:68px;z-index:40;background:rgba(11,11,11,.94);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.indice .miolo{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-top:10px;padding-bottom:10px}
+.indice .miolo::-webkit-scrollbar{display:none}
+.indice a{flex:0 0 auto;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--cinza);border:1px solid var(--linha);padding:9px 14px;transition:color .2s,border-color .2s,background .2s}
+.indice a:hover{color:var(--texto);border-color:#555}
+.indice a.ativo{background:var(--limao);color:#121212;border-color:var(--limao)}
+
+/* cada serviço */
+.servico{scroll-margin-top:130px;padding:clamp(48px,8vh,88px) 0;border-bottom:1px solid var(--linha)}
+.servico .miolo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.9fr);gap:32px clamp(28px,4vw,64px);align-items:start}
+.servico .rot{color:var(--limao)}
+.servico h2{margin-top:12px}
+.servico .pitch{margin-top:16px;font-size:17px}
+.servico .quem{margin-top:22px;padding-top:16px;border-top:1px solid var(--linha);color:var(--cinza);font-size:15px}
+.servico .quem b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--texto);font-weight:500;margin-bottom:4px}
+.recebe h3{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--cinza)}
+.recebe ul{list-style:none;margin-top:12px}
+.recebe li{padding:11px 0 11px 28px;border-bottom:1px solid var(--linha);position:relative}
+.recebe li::before{content:"";position:absolute;left:2px;top:19px;width:12px;height:6px;border-left:2px solid var(--verde);border-bottom:2px solid var(--verde);transform:rotate(-45deg)}
+.exemplo{display:flex;flex-direction:column;gap:14px}
+.exemplo button{all:unset;cursor:pointer;display:block;background:var(--grafite)}
+.exemplo button:focus-visible{outline:3px solid var(--limao);outline-offset:4px}
+.exemplo .foto{aspect-ratio:4/3;overflow:hidden;background:var(--cor)}
+.exemplo img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.exemplo button:hover img{transform:scale(1.04)}
+.exemplo .leg{padding:12px 14px;font-size:14px;color:var(--cinza)}
+.exemplo .leg b{color:var(--texto);font-weight:500}
+.exemplo .btn{width:100%}
+@media (max-width:1000px){.servico .miolo{grid-template-columns:1fr 1fr}.exemplo{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:end}}
+@media (max-width:700px){.servico .miolo{grid-template-columns:1fr}.exemplo{display:flex}}
+
+/* como funciona + dúvidas */
+.passos{margin-top:40px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:p}
+.passos li{counter-increment:p;background:var(--grafite);padding:24px}
+.passos li::before{content:"Passo " counter(p);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--limao)}
+.passos h3{margin-top:8px;font-weight:600;font-size:21px;letter-spacing:-.02em}
+.passos p{margin-top:6px;color:var(--cinza)}
+@media (max-width:820px){.passos{grid-template-columns:1fr}}
+.duvidas{margin-top:40px;border-top:1px solid var(--linha);max-width:880px}
+.duvidas details{border-bottom:1px solid var(--linha)}
+.duvidas summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font-weight:500;font-size:18px;position:relative}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"+";position:absolute;right:4px;top:16px;font-family:var(--mono);font-size:22px;color:var(--limao)}
+.duvidas details[open] summary::after{content:"–"}
+.duvidas details p{padding:0 40px 22px 0;color:var(--cinza)}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="opcao-6-comercial.html" aria-label="JA Brand — início"><span class="ic" data-icone></span>JA Brand</a>
+    <nav aria-label="Páginas">
+      <a href="opcao-6-servicos.html" aria-current="page">Serviços</a>
+      <a href="opcao-6-comercial.html#clientes">Clientes</a>
+      <a href="opcao-6-comercial.html#cases">Cases</a>
+    </nav>
+    <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a>
+  </div>
+</header>
+
+<main>
+  <div class="miolo abertura">
+    <p class="mono">Serviços</p>
+    <h1>Cinco frentes. Você escolhe por onde começar.</h1>
+    <p>Contrate uma frente só ou junte várias. Em cada uma, veja o que você recebe e peça o orçamento direto.</p>
+  </div>
+
+  <nav class="indice" aria-label="Frentes">
+    <div class="miolo">
+      <a href="#branding">Branding</a><a href="#design">Design</a><a href="#publicidade">Publicidade</a><a href="#eventos">Eventos</a><a href="#sites">Sites</a><a href="#duvidas">Dúvidas</a>
+    </div>
+  </nav>
+
+  <div data-servicos></div>
+
+  <section class="bloco" aria-labelledby="t-como">
+    <div class="miolo">
+      <div class="cab-secao"><div><span class="mono">Como funciona</span><h2 id="t-como">Do primeiro papo à entrega.</h2></div></div>
+      <ol class="passos">
+        <li><h3>Conversa</h3><p>Você conta o que precisa e para quando. A gente pergunta o que falta para entender o negócio.</p></li>
+        <li><h3>Proposta</h3><p>Escopo, prazo e valor por escrito, antes de começar.</p></li>
+        <li><h3>Entrega</h3><p>Criação com rodadas de ajuste e arquivos finais organizados, prontos para usar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bloco" id="duvidas" aria-labelledby="t-duvidas" style="scroll-margin-top:130px">
+    <div class="miolo">
+      <div class="cab-secao"><div><span class="mono">Dúvidas</span><h2 id="t-duvidas">Antes de pedir o orçamento.</h2></div></div>
+      <div class="duvidas">
+        <details><summary>Posso contratar só uma frente?</summary><p>Pode. Muita empresa começa pela marca ou pelas redes e junta as outras frentes depois.</p></details>
+        <details><summary>Ainda não tenho marca. Por onde começo?</summary><p>Pelo branding. Com a identidade pronta, todo o resto (redes, site, evento) sai mais rápido e mais barato, porque já existe um padrão.</p></details>
+        <details><summary>Vocês atendem empresas de fora de Florianópolis?</summary><p>Sim. A maior parte do trabalho anda online, e para evento a equipe vai até o local.</p></details>
+        <details><summary>Quanto custa?</summary><p>Depende do tamanho do projeto. Conte o que você precisa e a gente manda a proposta com valor e prazo fechados.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="fecho" aria-labelledby="t-fecho">
+    <div class="miolo">
+      <h2 id="t-fecho">Pronto para começar?</h2>
+      <div>
+        <p>Diga qual frente te interessa. A gente responde com um caminho claro, prazo e valor.</p>
+        <div class="acoes">
+          <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a>
+          <a class="email" href="mailto:contato.jabrand@gmail.com">contato.jabrand@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="miolo mono"><span>JA Brand · Branding · Design · Publicidade · Eventos · Sites</span><span>© 2026</span></div></footer>
+<div class="barra-cel"><a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a></div>
+
+<script src="marca/marca.js"></script>
+<script src="casos.js"></script>
+<script src="caso.js"></script>
+<script>
+(function(){
+  const S=[
+    {id:'branding', nome:'Branding', pitch:'A base de tudo: uma marca com cara própria e regras claras para a equipe usar sem depender de ninguém.',
+     quem:'Empresa nova, fusão ou marca que cresceu e ficou com cara de pequena.',
+     itens:['Logo e símbolo','Paleta de cores e tipografia','Tom de voz e manifesto','Manual de marca (brandbook)','Aplicações: papelaria, fachada, uniforme, redes'],
+     ex:{caso:'grupo-excel', img:'assets/casos/grupo-excel/02.jpg'}},
+    {id:'design', nome:'Design', pitch:'Material bonito e no padrão, toda semana, para as redes e para o papel.',
+     quem:'Quem precisa de peças constantes e quer o feed e o impresso falando a mesma língua.',
+     itens:['Posts, carrosséis e stories','Folder, catálogo e flyer','Apresentação comercial','Rótulo e embalagem','Banners e peças de ponto de venda'],
+     ex:{caso:'vai', img:'assets/casos/vai/06.jpg'}},
+    {id:'publicidade', nome:'Publicidade', pitch:'Campanha para vender numa janela que tem data para fechar.',
+     quem:'Lançamento, liquidação, inscrições, data comemorativa.',
+     itens:['Conceito e linha criativa da campanha','Criativos para anúncio pago','Peças online e offline','Teaser e contagem regressiva','Ajuste dos criativos conforme o resultado'],
+     ex:{caso:'breton', img:'assets/casos/breton/01.jpg'}},
+    {id:'eventos', nome:'Eventos', pitch:'Do palco à divulgação: o evento com a cara da marca e gente na plateia.',
+     quem:'Lançamentos, torneios, encontros e convenções.',
+     itens:['Identidade visual do evento','Palco, backdrop e sinalização','Campanha de divulgação e inscrições','Cobertura em foto e vídeo','VT e conteúdo pós-evento'],
+     ex:{caso:'liga-padel', img:'assets/casos/liga-padel/02.jpg'}},
+    {id:'sites', nome:'Sites', pitch:'Um endereço próprio que explica o que você faz e leva o cliente até o contato.',
+     quem:'Quem ainda manda o cliente para o Instagram porque não tem site.',
+     itens:['Site institucional','Página de venda ou de evento','Textos e fotos organizados','Rápido e bem feito no celular','Botão direto para o WhatsApp'],
+     ex:{caso:'liga-padel', img:'assets/casos/liga-padel/06.jpg'}}
+  ];
+  const C=window.JA_CASOS, porId=Object.fromEntries(C.map(c=>[c.id,c]));
+  const box=document.querySelector('[data-servicos]');
+  S.forEach(s=>{
+    const c=porId[s.ex.caso];
+    const sec=document.createElement('section'); sec.className='servico'; sec.id=s.id; sec.setAttribute('aria-labelledby','t-'+s.id);
+    sec.innerHTML=`<div class="miolo">
+      <div><span class="mono rot">${s.nome}</span><h2 id="t-${s.id}">${s.nome}</h2><p class="pitch">${s.pitch}</p><p class="quem"><b>Para quem</b>${s.quem}</p></div>
+      <div class="recebe"><h3>O que você recebe</h3><ul>${s.itens.map(i=>`<li>${i}</li>`).join('')}</ul></div>
+      <div class="exemplo">
+        ${c?`<button type="button" style="--cor:${c.cor}" aria-label="Ver o case ${c.cliente}"><div class="foto"><img src="${s.ex.img}" alt="${c.cliente} — ${c.projeto}" loading="lazy"></div><div class="leg">Exemplo: <b>${c.cliente}</b> · ${c.projeto}</div></button>`:''}
+        <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento de ${s.nome}.">Orçamento de ${s.nome}</a>
+      </div></div>`;
+    if(c) sec.querySelector('.exemplo button').onclick=()=>abrirCaso([c],0,'grade');
+    box.appendChild(sec);
+  });
+  document.querySelectorAll('[data-icone]').forEach(e=>e.innerHTML=window.JA_ICONE);
+
+  // marca no índice a frente que está na tela
+  const links=[...document.querySelectorAll('.indice a')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>{const on=a.hash==='#'+e.target.id; a.classList.toggle('ativo',on); if(on){const t=a.parentElement; t.scrollTo({left:a.offsetLeft-t.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});}}); } }),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('.servico,#duvidas').forEach(s=>io.observe(s));
+})();
+</script>
+<script src="contato.js"></script>
+</body>
+</html>

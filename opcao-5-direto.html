@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JA Brand — Agência de marca em Santa Catarina</title>
+<meta name="description" content="Marca, campanha, evento e site feitos por um time só. A JA Brand atende empresas de Santa Catarina do logo ao palco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#121212; --papel:#FFFFFF; --nevoa:#F3F5EF; --linha:#E1E4DB; --cinza:#5F6359;
+  --verde:#8CC63F; --limao:#B6EE75; --verde-escuro:#3F6B12;
+  --mono:"Kode Mono",ui-monospace,monospace; --sans:"Poppins",system-ui,sans-serif;
+  --borda:clamp(16px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--papel);color:var(--tinta);font-family:var(--sans);font-size:16px;line-height:1.6}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.miolo{padding:0 var(--borda);max-width:1440px;margin:0 auto}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .miolo{display:flex;align-items:center;gap:28px;height:68px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em}
+.marca .ic{width:20px;color:var(--verde)}
+.marca .ic svg{width:100%;height:auto;display:block}
+.topo nav{margin-left:auto;display:flex;gap:26px}
+.topo nav a{text-decoration:none;font-size:14px;color:var(--cinza)}
+.topo nav a:hover{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tinta);color:#fff;text-decoration:none;font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:14px 20px;border:0;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--verde);color:var(--tinta)}
+.btn.claro{background:var(--limao);color:var(--tinta)}
+.btn.claro:hover{background:#fff}
+.btn.vazado{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1px var(--tinta)}
+.btn.vazado:hover{background:var(--tinta);color:#fff}
+.topo .btn{padding:11px 16px;font-size:12px}
+@media (max-width:760px){.topo nav{display:none}.topo .btn{margin-left:auto}}
+
+/* abertura */
+.abertura{padding-top:clamp(48px,9vh,110px)}
+.abertura .eyebrow{color:var(--verde-escuro);display:flex;align-items:center;gap:10px}
+.abertura .eyebrow::before{content:"";width:22px;height:2px;background:var(--verde)}
+h1{margin-top:22px;font-weight:600;font-size:clamp(38px,6.4vw,96px);line-height:.98;letter-spacing:-.045em;max-width:14ch}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--limao) 62%,var(--limao) 92%,transparent 92%)}
+.abertura .sub{margin-top:24px;max-width:540px;font-size:clamp(16px,1.4vw,19px);color:var(--cinza)}
+.abertura .acoes{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+
+/* assinatura: o mural de clientes */
+.mural{margin-top:clamp(56px,10vh,120px);border-top:1px solid var(--tinta);padding:22px 0 clamp(48px,8vh,96px)}
+.mural .cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.mural .cab .mono{color:var(--cinza)}
+.mural .cab .mono b{color:var(--tinta);font-weight:700}
+.nomes{margin-top:26px;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.42em;row-gap:.1em;font-weight:600;font-size:clamp(26px,4.1vw,60px);line-height:1.12;letter-spacing:-.035em}
+.nomes li{display:inline-flex;align-items:baseline;gap:.28em}
+.nomes li::after{content:"/";color:var(--verde);font-weight:400;margin-left:.12em}
+.nomes li:last-child::after{content:""}
+.nomes sup{font-family:var(--mono);font-size:max(10px,.2em);letter-spacing:.06em;text-transform:uppercase;font-weight:400;color:var(--cinza);position:relative;top:-1.6em;vertical-align:baseline}
+.nomes button{all:unset;cursor:pointer;border-radius:2px;transition:color .2s}
+.nomes button:hover,.nomes button:focus-visible{color:var(--cor,var(--verde-escuro))}
+.nomes button:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
+.nomes span.sem{color:var(--tinta)}
+@media (max-width:600px){.nomes{display:block;font-size:24px;line-height:1.15}.nomes li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--linha)}.nomes li::after{content:none}.nomes sup{position:static;font-size:10px;text-align:right;flex:0 0 auto}}
+.mural .dica{margin-top:20px;color:var(--cinza);font-size:14px}
+
+/* seções */
+section.bloco{padding:clamp(64px,11vh,128px) 0;border-top:1px solid var(--linha)}
+.titulo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:end}
+.titulo .mono{color:var(--verde-escuro);grid-column:1/-1}
+h2{font-weight:600;font-size:clamp(30px,4vw,56px);line-height:1.02;letter-spacing:-.035em}
+.titulo p{color:var(--cinza);max-width:520px}
+@media (max-width:820px){.titulo{grid-template-columns:1fr}}
+
+/* serviços */
+.frentes{margin-top:48px;list-style:none;border-top:1px solid var(--tinta)}
+.frentes li{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:8px 40px;padding:26px 0;border-bottom:1px solid var(--linha)}
+.frentes h3{font-weight:600;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.025em;line-height:1.1}
+.frentes p{color:var(--tinta)}
+.frentes .pq{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--cinza);line-height:1.7}
+.frentes .pq b{display:block;color:var(--verde-escuro);font-weight:500}
+@media (max-width:820px){.frentes li{grid-template-columns:1fr;padding:22px 0}}
+
+/* cases */
+.cases{margin-top:48px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.case{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--nevoa);grid-column:span 4;transition:transform .3s}
+.case:first-child{grid-column:span 8;grid-row:span 2}
+.case .foto{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--cor)}
+.case:first-child .foto{flex:1;aspect-ratio:auto;min-height:320px}
+.case .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.case:hover .foto img{transform:scale(1.035)}
+.case .txt{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px}
+.case .txt .mono{color:var(--cinza)}
+.case h3{font-weight:600;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.case:first-child h3{font-size:clamp(24px,2.4vw,34px)}
+.case p{color:var(--cinza);font-size:15px}
+.case .ver{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta)}
+.case .ver::after{content:" →";color:var(--verde-escuro)}
+.case:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
+@media (max-width:900px){.case,.case:first-child{grid-column:1/-1;grid-row:auto}.case:first-child .foto{aspect-ratio:16/10;min-height:0;flex:none}}
+
+/* como funciona */
+.passos{margin-top:48px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:p}
+.passos li{counter-increment:p;border-top:2px solid var(--tinta);padding-top:20px}
+.passos li::before{content:"Passo " counter(p);font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-escuro)}
+.passos h3{margin-top:10px;font-weight:600;font-size:22px;letter-spacing:-.02em}
+.passos p{margin-top:8px;color:var(--cinza)}
+@media (max-width:820px){.passos{grid-template-columns:1fr;gap:28px}}
+
+/* fecho */
+.fecho{background:var(--tinta);color:#fff;padding:clamp(64px,12vh,140px) 0}
+.fecho .mono{color:var(--limao)}
+.fecho h2{margin-top:16px;max-width:16ch;font-size:clamp(34px,5.4vw,80px)}
+.fecho p{margin-top:18px;color:#BDBDBD;max-width:520px}
+.fecho .acoes{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fecho .email{color:#fff;text-decoration:none;border-bottom:1px solid #555;font-size:15px;padding:12px 4px}
+.fecho .email:hover{border-color:var(--limao)}
+footer{background:var(--tinta);color:#8a8a8a;border-top:1px solid #2a2a2a}
+footer .miolo{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:24px;padding-bottom:28px}
+
+/* janela de case: fundo claro do botão fechar já vem do caso.js */
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="miolo">
+    <a class="marca" href="#inicio" aria-label="JA Brand — início"><span class="ic" data-icone></span>JA Brand</a>
+    <nav aria-label="Seções">
+      <a href="#servicos">O que fazemos</a>
+      <a href="#cases">Cases</a>
+      <a href="#como">Como funciona</a>
+    </nav>
+    <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="miolo abertura">
+    <p class="mono eyebrow">Agência de marca · Santa Catarina</p>
+    <h1>Sua marca bem feita do <em>logo ao palco</em>.</h1>
+    <p class="sub">A JA cria a identidade, toca as redes e a mídia, monta o evento e faz o site. Um time só cuida de tudo, e a sua marca fala igual em todo lugar.</p>
+    <div class="acoes">
+      <a class="btn" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a>
+      <a class="btn vazado" href="#cases">Ver os cases</a>
+    </div>
+
+    <div class="mural" aria-labelledby="t-clientes">
+      <div class="cab">
+        <h2 id="t-clientes" class="mono">Quem já trabalhou com a JA</h2>
+        <span class="mono"><b data-total></b> marcas atendidas</span>
+      </div>
+      <ul class="nomes" data-nomes></ul>
+      <p class="dica">Os nomes sublinhados abrem o case.</p>
+    </div>
+  </div>
+
+  <section class="bloco" id="servicos" aria-labelledby="t-servicos">
+    <div class="miolo">
+      <div class="titulo">
+        <p class="mono">O que fazemos</p>
+        <h2 id="t-servicos">Cinco frentes. Contrate uma ou todas.</h2>
+        <p>Dá para começar por onde dói mais agora. Quando as frentes andam juntas, a marca economiza retrabalho e fica com uma cara só.</p>
+      </div>
+      <ul class="frentes">
+        <li><h3>Branding</h3><p>Logo, símbolo, cores, tom de voz e manual de marca para a equipe usar sem depender de ninguém.</p><p class="pq"><b>Para quem</b>Empresa nova, fusão ou marca que cresceu e ficou com cara de pequena.</p></li>
+        <li><h3>Design</h3><p>Peças de rede social, papelaria, folder, catálogo, embalagem e apresentação comercial.</p><p class="pq"><b>Para quem</b>Quem precisa de material bonito toda semana, no padrão da marca.</p></li>
+        <li><h3>Publicidade</h3><p>Campanha online e offline: criativos de anúncio, lançamentos, ações de data e mídia paga.</p><p class="pq"><b>Para quem</b>Quem quer vender mais numa janela: lançamento, liquidação, inscrições.</p></li>
+        <li><h3>Eventos</h3><p>Identidade do evento, palco, backdrop, sinalização, divulgação e cobertura em foto e vídeo.</p><p class="pq"><b>Para quem</b>Lançamentos, torneios, encontros e convenções.</p></li>
+        <li><h3>Sites</h3><p>Site institucional e página de venda com a cara da marca, rápido no celular e fácil de atualizar.</p><p class="pq"><b>Para quem</b>Quem ainda manda o cliente para o Instagram porque não tem site.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="bloco" id="cases" aria-labelledby="t-cases">
+    <div class="miolo">
+      <div class="titulo">
+        <p class="mono">Cases</p>
+        <h2 id="t-cases">Três trabalhos para conhecer a JA.</h2>
+        <p>Um evento nacional, uma marca do zero e uma fusão de empresas. Abra cada um para ver as peças.</p>
+      </div>
+      <div class="cases" data-cases></div>
+    </div>
+  </section>
+
+  <section class="bloco" id="como" aria-labelledby="t-como">
+    <div class="miolo">
+      <div class="titulo">
+        <p class="mono">Como funciona</p>
+        <h2 id="t-como">Do primeiro papo à entrega.</h2>
+      </div>
+      <ol class="passos">
+        <li><h3>Conversa</h3><p>Você conta o que precisa e para quando. A gente faz as perguntas certas para entender o negócio.</p></li>
+        <li><h3>Proposta</h3><p>Você recebe o escopo, o prazo e o valor por escrito, sem surpresa no meio do caminho.</p></li>
+        <li><h3>Entrega</h3><p>Criação com rodadas de ajuste e arquivos finais organizados, prontos para usar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="fecho" aria-labelledby="t-fecho">
+    <div class="miolo">
+      <p class="mono">Contato</p>
+      <h2 id="t-fecho">Conta o que você precisa.</h2>
+      <p>Identidade, campanha, evento ou site. A gente responde com um caminho claro e um prazo.</p>
+      <div class="acoes">
+        <a class="btn claro" data-contato="Olá! Vim pelo site e quero um orçamento.">Pedir orçamento</a>
+        <a class="email" href="mailto:contato.jabrand@gmail.com">contato.jabrand@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="miolo mono"><span>JA Brand · Branding · Design · Publicidade · Eventos · Sites</span><span>© 2026</span></div></footer>
+
+<script src="marca/marca.js"></script>
+<script src="casos.js"></script>
+<script src="caso.js"></script>
+<script src="contato.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('[data-icone]').forEach(e=>e.innerHTML=window.JA_ICONE);
+  const C=window.JA_CASOS, porId=Object.fromEntries(C.map(c=>[c.id,c]));
+
+  // só três cases
+  const escolha=[
+    {id:'liga-padel', capa:'assets/casos/liga-padel/01.jpg', linha:'Identidade do evento, palco, campanha de inscrições e VT para a TV.'},
+    {id:'vai', capa:'assets/casos/vai/03.jpg', linha:'Marca, brandbook e campanha de lançamento para uma empresa de tecnologia.'},
+    {id:'grupo-excel', capa:'assets/casos/grupo-excel/01.jpg', linha:'A marca da maior fusão contábil de Balneário Camboriú.'}
+  ];
+  const L=escolha.map(e=>porId[e.id]).filter(Boolean);
+  const box=document.querySelector('[data-cases]');
+  escolha.forEach(e=>{
+    const c=porId[e.id]; if(!c) return;
+    const b=document.createElement('button'); b.type='button'; b.className='case'; b.style.setProperty('--cor',c.cor);
+    b.innerHTML=`<div class="foto"><img src="${e.capa}" alt="${c.cliente} — ${c.projeto}" loading="lazy" style="object-position:${c.foco||'50% 50%'}"></div>
+      <div class="txt"><span class="mono">${c.frentes.join(' · ')}</span><h3>${c.cliente}</h3><p>${e.linha}</p><span class="ver">Ver o case</span></div>`;
+    b.onclick=()=>abrirCaso(L,L.indexOf(c),'grade');
+    box.appendChild(b);
+  });
+  // mural de clientes
+  const ul=document.querySelector('[data-nomes]');
+  document.querySelector('[data-total]').textContent=JA_CLIENTES.length;
+  JA_CLIENTES.forEach(k=>{
+    const li=document.createElement('li'), c=L.find(x=>x.id===k.caso);
+    li.innerHTML = c
+      ? `<button type="button" style="--cor:${c.cor}" aria-label="${k.nome}, ${k.seg} — ver trabalho">${k.nome}</button><sup>${k.seg}</sup>`
+      : `<span class="sem">${k.nome}</span><sup>${k.seg}</sup>`;
+    if(c) li.querySelector('button').onclick=()=>abrirCaso(L,L.indexOf(c),'grade');
+    ul.appendChild(li);
+  });
+  // sublinhado discreto nos nomes que abrem case
+  ul.querySelectorAll('button').forEach(b=>{b.style.textDecoration='underline';b.style.textDecorationColor='var(--limao)';b.style.textDecorationThickness='.08em';b.style.textUnderlineOffset='.12em'});
+
+})();
+</script>
+</body>
+</html>
