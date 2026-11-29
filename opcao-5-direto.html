@@ -91,7 +91,7 @@ h2{font-weight:600;font-size:clamp(30px,4vw,56px);line-height:1.02;letter-spacin
 .cases{margin-top:48px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .case{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--nevoa);grid-column:span 4;transition:transform .3s}
 .case:first-child{grid-column:span 8;grid-row:span 2}
-.case .foto{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--cor)}
+.case .foto{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--cor)}
 .case:first-child .foto{flex:1;aspect-ratio:auto;min-height:320px}
 .case .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .case:hover .foto img{transform:scale(1.035)}
@@ -104,7 +104,7 @@ h2{font-weight:600;font-size:clamp(30px,4vw,56px);line-height:1.02;letter-spacin
 .case .ver{margin-top:8px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta)}
 .case .ver::after{content:" →";color:var(--verde-escuro)}
 .case:focus-visible{outline:3px solid var(--verde);outline-offset:4px}
-@media (max-width:900px){.case,.case:first-child{grid-column:1/-1;grid-row:auto}.case:first-child .foto{aspect-ratio:16/10;min-height:0;flex:none}}
+@media (max-width:900px){.case,.case:first-child{grid-column:1/-1;grid-row:auto}.case:first-child .foto{aspect-ratio:16/9;min-height:0;flex:none}}
 
 /* como funciona */
 .passos{margin-top:48px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:p}
