@@ -96,6 +96,7 @@ h2{margin-top:18px;font-weight:700;font-size:clamp(28px,4.2vw,60px);line-height:
 .proj:focus-visible{outline:3px solid var(--limao);outline-offset:4px}
 .proj.largo{grid-column:1/-1}
 .proj.texto{grid-column:span 2;cursor:default}
+button.proj.texto{cursor:pointer}
 .proj .foto{overflow:hidden;background:var(--cor,#111);aspect-ratio:4/3}
 .proj.largo .foto{aspect-ratio:1440/630}
 .proj .foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -148,6 +149,12 @@ h2{margin-top:18px;font-weight:700;font-size:clamp(28px,4.2vw,60px);line-height:
 .mercados h3{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--limao);font-weight:500}
 .mercados ul{margin-top:14px;list-style:none}
 .mercados li{font-weight:600;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em;line-height:1.25;padding:7px 0}
+.mercados li button{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--verde);text-decoration-thickness:2px;text-underline-offset:.22em;transition:color .2s}
+.mercados li button::after{content:" ↗";font-family:var(--mono);font-size:.7em;color:var(--limao)}
+.mercados li button:hover,.mercados li button:focus-visible{color:var(--limao)}
+.mercados li button:focus-visible{outline:3px solid var(--limao);outline-offset:3px;border-radius:2px}
+.dica-clientes{margin-top:28px;color:var(--cinza);font-size:14px}
+.dica-clientes b{color:var(--limao);font-weight:500}
 @media (max-width:980px){.mercados{grid-template-columns:1fr 1fr;row-gap:36px}}
 @media (max-width:520px){.mercados{grid-template-columns:1fr}}
 
@@ -312,6 +319,7 @@ footer .mono{color:#666}
         <article class="surge"><h3>Varejo e negócios</h3><ul><li>Atlântico Shopping</li><li>VAI</li></ul></article>
         <article class="surge"><h3>Eventos e projetos especiais</h3><ul><li>CA Eventos</li><li>Holy Day</li><li>Beauty Fair</li><li>Rony Gabriel</li></ul></article>
       </div>
+      <p class="dica-clientes">Clique nos nomes <b>sublinhados</b> para ver o material desenvolvido para cada cliente.</p>
     </div>
   </section>
 
@@ -379,33 +387,60 @@ footer .mono{color:#666}
   document.querySelectorAll('[data-icone]').forEach(e=>e.innerHTML=window.JA_ICONE);
   const C=window.JA_CASOS, porId=Object.fromEntries(C.map(c=>[c.id,c]));
 
-  // Atlântico Shopping (peças do Drive da JA, campanha de Natal)
-  const atlantico={id:'atlantico',cliente:'Atlântico Shopping',projeto:'Campanha de Natal e comunicação integrada',frentes:['Campanhas','Conteúdo','Tráfego pago'],cor:'#5A1216',
-    texto:'Estratégia integrada entre ambiente físico e digital, com campanhas sazonais, produção de conteúdo, gestão de redes sociais, direção criativa e tráfego pago.',
-    pecas:[1,2,3,4,5,6,7].map(n=>`assets/casos/atlantico/0${n}.jpg`)};
+  // Material por cliente (peças do Drive da JA; nada de campanha política)
+  const pc=(id,ns)=>ns.map(n=>`assets/casos/${id}/${n}.jpg`);
+  const M={
+    'Atlântico Shopping':{id:'atlantico',cliente:'Atlântico Shopping',projeto:'Campanhas sazonais e comunicação integrada',frentes:['Campanhas','Conteúdo','Tráfego pago'],cor:'#5A1216',
+      texto:'Estratégia integrada entre ambiente físico e digital, com campanhas sazonais, produção de conteúdo, gestão de redes sociais, direção criativa e tráfego pago.',
+      pecas:pc('atlantico',['01','02','03','04','05','06','07','08'])},
+    'Liga Brasileira de Padel':Object.assign({},porId['liga-padel'],{pecas:pc('liga-padel',['p1','p2','p4','p3']).concat(porId['liga-padel'].pecas)}),
+    'Holy Day':Object.assign({},porId['holy-day'],{cliente:'Holy Day',pecas:porId['holy-day'].pecas.concat(pc('holy-day',['p1']))}),
+    'Michael W. Smith':{id:'mws',cliente:'Michael W. Smith',projeto:'Show em Balneário Camboriú (Holy Day Revolution)',frentes:['Eventos','Publicidade'],cor:'#13203D',
+      texto:'Divulgação do show de Michael W. Smith em Balneário Camboriú: cartazes, line-up e criativos de tráfego pago.',
+      pecas:pc('holy-day',['p1','02','03'])},
+    'Milk Shake Hair':Object.assign({},porId['milk-shake'],{pecas:pc('milk-shake',['p1','p2','p3','p4','p5']).concat(porId['milk-shake'].pecas)}),
+    'VAI':porId['vai'],
+    'VAIRO':{id:'vairo',cliente:'VAIRO',projeto:'Loja oficial da Liga Brasileira de Padel',frentes:['Design','Impressos'],cor:'#1A1A14',
+      texto:'Peças da parceria entre a VAIRO e a Liga Brasileira de Padel, como o banner da loja oficial.',pecas:pc('vairo',['01'])},
+    'Reuzel':{id:'reuzel',cliente:'Reuzel',projeto:'Anúncio para o Mundo do Cabeleireiro',frentes:['Publicidade'],cor:'#2B2B2B',
+      texto:'Anúncio da linha de barbear da Reuzel, marca internacional de cuidados masculinos, para a revista Mundo do Cabeleireiro.',pecas:pc('reuzel',['01'])},
+    'CA Eventos':{id:'ca-eventos',cliente:'CA Eventos',projeto:'Shows para grandes públicos',frentes:['Eventos','Publicidade'],cor:'#5A0D0D',
+      texto:'Produção e comunicação de grandes eventos e shows para públicos superiores a 10 mil pessoas.',pecas:pc('ca-eventos',['01'])}
+  };
+  const L=Object.values(M);
+  const abrir=nome=>abrirCaso(L,L.indexOf(M[nome]),'grade');
 
+  // projetos em destaque
   const P=[
-    {caso:atlantico, largo:true, capa:'assets/casos/atlantico/01.jpg', nome:'Atlântico Shopping', tags:'Campanhas · Conteúdo · Tráfego pago',
+    {nome:'Atlântico Shopping', largo:true, capa:'assets/casos/atlantico/01.jpg', tags:'Campanhas · Conteúdo · Tráfego pago',
      txt:'Estratégia integrada entre ambiente físico e digital, com campanhas sazonais, produção de conteúdo, gestão de redes sociais, direção criativa e tráfego pago para fortalecer a comunicação, gerar movimento e impulsionar vendas.', res:true},
-    {caso:porId['liga-padel'], capa:'assets/casos/liga-padel/01.jpg', pos:'62% 40%', nome:'Liga Brasileira de Padel', tags:'Marca · Comunicação · Conteúdo',
+    {nome:'Liga Brasileira de Padel', capa:'assets/casos/liga-padel/01.jpg', pos:'62% 40%', tags:'Marca · Comunicação · Conteúdo',
      txt:'Estratégia de marca, posicionamento, comunicação e produção de conteúdo para fortalecer a presença da modalidade e desenvolver o ecossistema do padel no Brasil.', res:true},
-    {caso:porId['holy-day'], capa:'assets/casos/holy-day/01.jpg', inteira:true, nome:'Holy Day', tags:'Branding · Comunicação · Eventos',
+    {nome:'Holy Day', capa:'assets/casos/holy-day/01.jpg', inteira:true, tags:'Branding · Comunicação · Eventos',
      txt:'Branding, comunicação e produção de eventos, conectando estratégia, experiência e grandes ativações.', res:true},
     {nome:'Rony Gabriel', tags:'Identidade · Estratégia digital', txt:'Desenvolvimento de identidade, posicionamento, estratégia digital e comunicação integrada para um projeto político de alcance nacional.', res:true},
     {nome:'Reuzel', tags:'Marca internacional', txt:'Experiência em projetos de comunicação e relacionamento com uma marca internacional do segmento de cuidados masculinos.'},
     {nome:'CA Eventos', tags:'Grandes eventos', txt:'Produção e comunicação de grandes eventos e shows para públicos superiores a 10 mil pessoas.'}
   ];
-  const L=P.filter(p=>p.caso).map(p=>p.caso);
   const box=document.querySelector('[data-projetos]');
   P.forEach(p=>{
-    const el=document.createElement(p.caso?'button':'article');
-    el.className='proj surge'+(p.largo?' largo':'')+(p.caso?'':' texto');
-    if(p.caso){ el.type='button'; el.style.setProperty('--cor',p.caso.cor); el.setAttribute('aria-label','Ver o projeto '+p.nome); }
+    const c=M[p.nome];
+    const el=document.createElement(c?'button':'article');
+    el.className='proj surge'+(p.largo?' largo':'')+(p.capa?'':' texto');
+    if(c){ el.type='button'; el.style.setProperty('--cor',c.cor); el.setAttribute('aria-label','Ver o material de '+p.nome); }
+    else el.style.cursor='default';
     const res=p.res?'<span class="res">Resultado: a inserir</span>':'';
     el.innerHTML=(p.capa?`<div class="foto${p.inteira?' inteira':''}"><img src="${p.capa}" alt="${p.nome}" loading="lazy" style="object-position:${p.pos||'50% 50%'}"></div>`:'')+
-      `<div class="info"><div><span class="mono">${p.tags}</span><h3>${p.nome}</h3></div><p>${p.txt}</p>${p.caso?'<span class="ver">Ver projeto →</span>':''}${res}</div>`;
-    if(p.caso) el.onclick=()=>abrirCaso(L,L.indexOf(p.caso),'grade');
+      `<div class="info"><div><span class="mono">${p.tags}</span><h3>${p.nome}</h3></div><p>${p.txt}</p>${c?'<span class="ver">Ver material →</span>':''}${res}</div>`;
+    if(c) el.onclick=()=>abrir(p.nome);
     box.appendChild(el);
+  });
+
+  // clientes e mercados: nome com material vira botão
+  document.querySelectorAll('.mercados li').forEach(li=>{
+    const nome=li.textContent.trim(); if(!M[nome]) return;
+    const b=document.createElement('button'); b.type='button'; b.textContent=nome; b.setAttribute('aria-label','Ver o material de '+nome);
+    b.onclick=()=>abrir(nome); li.textContent=''; li.appendChild(b);
   });
 
   // número do WhatsApp nos canais, quando existir
