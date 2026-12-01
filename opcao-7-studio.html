@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JA Brand Studio — Branding, Marketing & Technology</title>
+<meta name="description" content="Mais de 15 anos construindo marcas que vendem. Branding, marketing e tecnologia para empresas que querem crescer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#000; --grafite:#0E0E0E; --grafite2:#161616; --linha:#242424;
+  --texto:#F4F4F4; --cinza:#9A9A9A; --verde:#8CC63F; --limao:#B6EE75;
+  --mono:"Kode Mono",ui-monospace,monospace; --sans:"Poppins",system-ui,sans-serif;
+  --borda:clamp(16px,5vw,72px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--preto);color:var(--texto);font-family:var(--sans);font-size:16px;line-height:1.65;font-weight:400}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--limao);outline-offset:3px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.miolo{padding-left:var(--borda);padding-right:var(--borda);max-width:1360px;margin:0 auto}
+.limao{color:var(--limao)}
+
+/* entrada suave (só se o visitante não pediu menos movimento) */
+.surge{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.surge.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.surge{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* menu em pílula */
+.menu{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;width:min(1240px,calc(100% - 24px));display:flex;align-items:center;gap:20px;padding:10px 10px 10px 20px;background:rgba(18,18,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #2a2a2a;border-radius:999px}
+.menu .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em}
+.menu .marca .ic{width:18px;color:var(--verde)}
+.menu .marca .ic svg{width:100%;height:auto;display:block}
+.menu .marca small{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--cinza);font-weight:400}
+.menu nav{margin-left:auto;display:flex;gap:22px}
+.menu nav a{text-decoration:none;font-size:13px;color:var(--cinza);white-space:nowrap}
+.menu .marca{white-space:nowrap}
+@media (max-width:1200px){.menu .marca small{display:none}}
+.menu nav a:hover{color:var(--texto)}
+.pilula{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:var(--limao);color:#111;text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;padding:11px 18px;border-radius:999px;border:0;cursor:pointer;transition:background .2s}
+.pilula:hover{background:#fff}
+.pilula.vazada{background:transparent;color:var(--texto);box-shadow:inset 0 0 0 1px #3a3a3a;font-weight:500}
+.pilula.vazada:hover{box-shadow:inset 0 0 0 1px var(--limao);color:var(--limao)}
+@media (max-width:980px){.menu nav{display:none}.menu .pilula{margin-left:auto}.menu .marca small{display:none}}
+
+/* abertura */
+.abertura{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:120px;padding-bottom:40px;position:relative;overflow:hidden}
+.abertura::before{content:"";position:absolute;right:-12vw;top:12vh;width:62vw;max-width:880px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(140,198,63,.16),transparent 70%);pointer-events:none}
+.abertura .mono{color:var(--limao)}
+.abertura h1{margin-top:22px;font-weight:700;font-size:clamp(42px,7.4vw,112px);line-height:.95;letter-spacing:-.05em;text-transform:uppercase;max-width:13ch}
+.abertura h1 span{color:var(--limao)}
+.abertura .sub{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;max-width:980px;color:#c9c9c9;font-size:clamp(16px,1.3vw,18px)}
+.abertura .sub p:first-child{color:var(--texto)}
+.abertura .acoes{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.abertura .acoes .pilula{padding:15px 22px;font-size:13px}
+@media (max-width:760px){.abertura .sub{grid-template-columns:1fr}}
+
+/* faixa de autoridade */
+.faixa{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.faixa ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
+.faixa li{padding:28px 24px 26px 0;display:flex;flex-direction:column;gap:6px}
+.faixa li+li{padding-left:24px;border-left:1px solid var(--linha)}
+.faixa b{font-weight:700;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.04em;line-height:1;color:var(--limao)}
+.faixa span{color:var(--cinza);font-size:14px;line-height:1.4}
+@media (max-width:860px){.faixa ul{grid-template-columns:1fr 1fr}.faixa li:nth-child(3){padding-left:0;border-left:0}.faixa li:nth-child(n+3){border-top:1px solid var(--linha)}}
+
+/* seções */
+section.bloco{padding:clamp(80px,14vh,160px) 0}
+.olho{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--limao);display:flex;align-items:center;gap:12px}
+.olho::before{content:"";width:24px;height:1px;background:var(--verde)}
+h2{margin-top:18px;font-weight:700;font-size:clamp(28px,4.2vw,60px);line-height:1;letter-spacing:-.045em;text-transform:uppercase;max-width:18ch}
+.dupla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:end}
+.dupla .txt p{color:#c4c4c4}
+.dupla .txt p+p{margin-top:16px}
+.dupla .txt strong{color:var(--texto);font-weight:500}
+@media (max-width:860px){.dupla{grid-template-columns:1fr}}
+
+/* o que fazemos */
+.frentes{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.frentes article{background:var(--grafite);border:1px solid var(--linha);padding:32px 28px 36px;display:flex;flex-direction:column;gap:14px;min-height:280px}
+.frentes .mono{color:var(--cinza)}
+.frentes h3{font-weight:700;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.03em;text-transform:uppercase;line-height:1}
+.frentes p{color:#bdbdbd}
+.fecho-frase{margin-top:40px;font-size:clamp(18px,1.8vw,24px);font-weight:500;letter-spacing:-.015em;max-width:760px}
+@media (max-width:860px){.frentes{grid-template-columns:1fr}.frentes article{min-height:0}}
+
+/* projetos */
+.projetos{margin-top:56px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.proj{all:unset;box-sizing:border-box;display:flex;flex-direction:column;background:var(--grafite);border:1px solid var(--linha);cursor:pointer;grid-column:span 3;transition:border-color .3s}
+.proj:hover{border-color:#3d3d3d}
+.proj:focus-visible{outline:3px solid var(--limao);outline-offset:4px}
+.proj.largo{grid-column:1/-1}
+.proj.texto{grid-column:span 2;cursor:default}
+.proj .foto{overflow:hidden;background:var(--cor,#111);aspect-ratio:4/3}
+.proj.largo .foto{aspect-ratio:1440/630}
+.proj .foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .foto img{transform:scale(1.03)}
+.proj .foto.inteira img{object-fit:contain;padding:4%}
+.proj .info{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.proj .info .mono{color:var(--cinza);font-size:11px}
+.proj h3{font-weight:700;font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;text-transform:uppercase;line-height:1.05}
+.proj p{color:#bdbdbd;font-size:15px}
+.proj .res{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7a7a7a;border-top:1px dashed #333}
+.proj .ver{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--limao)}
+.proj.largo .info{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:10px 40px;align-items:start}
+.proj.largo .info .res{grid-column:2;border-top:0;padding-top:0;margin-top:0}
+.proj.texto .info{padding-top:30px}
+.proj.texto h3{font-size:clamp(24px,2.2vw,32px)}
+.ver-todos{margin-top:28px;display:flex;justify-content:flex-end}
+@media (max-width:980px){.proj,.proj.texto{grid-column:1/-1}.proj.largo .info{grid-template-columns:1fr}.proj.largo .info .res{grid-column:auto}}
+
+/* quem somos */
+.quem{background:var(--grafite);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.quem .dupla{align-items:start}
+.quem h2{font-size:clamp(28px,3.6vw,50px)}
+.quem blockquote{margin-top:40px;font-size:clamp(22px,2.6vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1.15;max-width:22ch}
+.quem blockquote span{color:var(--limao)}
+
+/* serviços */
+.servicos{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha);border-left:1px solid var(--linha)}
+.servicos article{border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);padding:30px 28px 34px;display:flex;flex-direction:column;gap:12px;transition:background .3s}
+.servicos article:hover{background:var(--grafite)}
+.servicos .n{font-family:var(--mono);color:var(--limao);font-size:13px}
+.servicos h3{font-weight:700;font-size:20px;letter-spacing:-.02em;text-transform:uppercase;line-height:1.15}
+.servicos p{color:#b5b5b5;font-size:15px}
+@media (max-width:980px){.servicos{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.servicos{grid-template-columns:1fr}}
+.processo{margin-top:72px}
+.processo h3{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cinza);font-weight:500}
+.processo ol{margin-top:20px;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:p}
+.processo li{counter-increment:p;padding:22px 20px 0 0;border-top:2px solid var(--linha);position:relative}
+.processo li::before{content:"0" counter(p);font-family:var(--mono);color:var(--limao);font-size:13px;display:block}
+.processo li::after{content:"→";position:absolute;right:18px;top:20px;color:#444;font-family:var(--mono)}
+.processo li:last-child::after{content:""}
+.processo li:first-child{border-top-color:var(--verde)}
+.processo b{display:block;margin-top:6px;font-weight:700;font-size:clamp(20px,2vw,26px);letter-spacing:-.03em;text-transform:uppercase}
+.processo p.nota{margin-top:28px;color:#b5b5b5;max-width:720px}
+@media (max-width:760px){.processo ol{grid-template-columns:1fr 1fr;row-gap:24px}.processo li::after{content:""}}
+
+/* clientes */
+.mercados{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mercados article{border-top:1px solid var(--linha);padding-top:20px}
+.mercados h3{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--limao);font-weight:500}
+.mercados ul{margin-top:14px;list-style:none}
+.mercados li{font-weight:600;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em;line-height:1.25;padding:7px 0}
+@media (max-width:980px){.mercados{grid-template-columns:1fr 1fr;row-gap:36px}}
+@media (max-width:520px){.mercados{grid-template-columns:1fr}}
+
+/* cta final */
+.cta{background:var(--limao);color:#111}
+.cta .olho{color:#2d4a0c}
+.cta .olho::before{background:#2d4a0c}
+.cta h2{max-width:20ch}
+.cta .dupla .txt p{color:#1f1f1f}
+.cta .pilula{background:#111;color:#fff;padding:16px 24px;font-size:13px;margin-top:24px}
+.cta .pilula:hover{background:#2d4a0c}
+
+/* contato */
+.contato .dupla{align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza)}
+form label.cheio{grid-column:1/-1}
+form input,form select,form textarea{font:inherit;font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none;color:var(--texto);background:var(--grafite);border:1px solid #2e2e2e;border-radius:10px;padding:13px 14px;width:100%}
+form textarea{min-height:96px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--limao)}
+form .pilula{grid-column:1/-1;justify-self:start;padding:15px 24px;font-size:13px}
+form .aviso{grid-column:1/-1;color:var(--cinza);font-size:13px}
+@media (max-width:620px){form{grid-template-columns:1fr}}
+.canais{margin-top:32px;list-style:none;border-top:1px solid var(--linha)}
+.canais li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px}
+.canais li span:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--cinza);padding-top:3px}
+.canais a{text-decoration:none}
+.canais a:hover{color:var(--limao)}
+.falta{color:#8a8a8a;border-bottom:1px dashed #555}
+
+/* rodapé */
+footer{border-top:1px solid var(--linha);padding:56px 0 36px}
+footer .miolo{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer .ass b{display:block;font-weight:700;font-size:clamp(28px,4vw,52px);letter-spacing:-.045em;line-height:1}
+footer .ass span{display:block;margin-top:8px;color:var(--cinza)}
+footer .ass em{display:block;margin-top:4px;font-style:normal;color:var(--limao)}
+footer .mono{color:#666}
+</style>
+</head>
+<body>
+
+<header class="menu">
+  <a class="marca" href="#topo" aria-label="JA Brand Studio — início"><span class="ic" data-icone></span>JA Brand Studio <small>Branding · Marketing · Technology</small></a>
+  <nav aria-label="Seções">
+    <a href="#fazemos">O que fazemos</a>
+    <a href="#projetos">Projetos</a>
+    <a href="#quem">Quem somos</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#clientes">Clientes</a>
+  </nav>
+  <a class="pilula" href="#contato">Contato →</a>
+</header>
+
+<main id="topo">
+  <div class="miolo abertura">
+    <p class="mono surge">JA Brand Studio · Branding, Marketing &amp; Technology</p>
+    <h1 class="surge">Mais de 15 anos construindo <span>marcas que vendem.</span></h1>
+    <div class="sub surge">
+      <p>Branding, marketing e tecnologia para empresas que querem crescer, fortalecer seu posicionamento e conquistar novos mercados.</p>
+      <p>Unimos estratégia, criatividade e execução para transformar marcas em ativos de valor e impulsionar negócios.</p>
+    </div>
+    <div class="acoes surge">
+      <a class="pilula" href="#contato">Agendar diagnóstico estratégico</a>
+      <a class="pilula vazada" href="#projetos">Conhecer nossos projetos</a>
+    </div>
+  </div>
+
+  <div class="faixa" aria-label="Nossa trajetória">
+    <ul class="miolo">
+      <li class="surge"><b>+15 anos</b><span>de experiência</span></li>
+      <li class="surge"><b>3 países</b><span>Projetos no Brasil, Estados Unidos e Europa</span></li>
+      <li class="surge"><b>Premiados</b><span>Projetos reconhecidos em premiações de comunicação</span></li>
+      <li class="surge"><b>+10 mil</b><span>pessoas em shows e eventos</span></li>
+    </ul>
+  </div>
+
+  <section class="bloco" aria-labelledby="t-desafio">
+    <div class="miolo dupla">
+      <div class="surge"><p class="olho">O desafio</p><h2 id="t-desafio">Seu negócio cresceu. Sua marca e seu marketing precisam acompanhar.</h2></div>
+      <div class="txt surge">
+        <p>Em empresas em crescimento, o problema costuma ser o mesmo: a marca não transmite o valor real do negócio, o marketing não conversa com os objetivos comerciais e a operação digital ainda depende de processos manuais.</p>
+        <p>Isoladamente, esses problemas já limitam o crescimento. Quando se acumulam, comprometem o potencial do negócio.</p>
+        <p><strong>A JA resolve esses desafios de forma conectada, integrando branding, marketing e tecnologia em uma única estratégia e uma só equipe.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="fazemos" aria-labelledby="t-fazemos" style="padding-top:0">
+    <div class="miolo">
+      <div class="dupla">
+        <div class="surge"><p class="olho">O que fazemos</p><h2 id="t-fazemos">Construímos, posicionamos e desenvolvemos marcas.</h2></div>
+        <div class="txt surge"><p>Acreditamos que marcas fortes são construídas com estratégia, consistência e capacidade de execução. Por isso, integramos três frentes fundamentais:</p></div>
+      </div>
+      <div class="frentes">
+        <article class="surge"><span class="mono">Frente 1</span><h3>Branding</h3><p>Construímos marcas com identidade, posicionamento e diferenciação, para que sua empresa seja reconhecida e valorizada pelo que realmente entrega.</p></article>
+        <article class="surge"><span class="mono">Frente 2</span><h3>Marketing</h3><p>Conectamos estratégia, conteúdo, campanhas e performance aos objetivos comerciais do negócio.</p></article>
+        <article class="surge"><span class="mono">Frente 3</span><h3>Tecnologia</h3><p>Desenvolvemos sites, plataformas e sistemas sob medida para automatizar processos, otimizar operações e ampliar possibilidades de crescimento.</p></article>
+      </div>
+      <p class="fecho-frase surge">Quando as três frentes trabalham juntas, a marca deixa de ser custo e passa a ser um <span class="limao">ativo estratégico</span>.</p>
+    </div>
+  </section>
+
+  <section class="bloco" id="projetos" aria-labelledby="t-projetos" style="border-top:1px solid var(--linha)">
+    <div class="miolo">
+      <div class="dupla">
+        <div class="surge"><p class="olho">Projetos</p><h2 id="t-projetos">Experiência que se transforma em resultado.</h2></div>
+        <div class="txt surge"><p>Nossa trajetória reúne projetos de diferentes segmentos, desafios e dimensões. Da construção de marcas à comunicação integrada, do ambiente digital aos grandes eventos.</p></div>
+      </div>
+      <div class="projetos" data-projetos></div>
+      <div class="ver-todos"><a class="pilula vazada" href="#clientes">Ver todos os projetos →</a></div>
+    </div>
+  </section>
+
+  <section class="bloco quem" id="quem" aria-labelledby="t-quem">
+    <div class="miolo dupla">
+      <div class="surge">
+        <p class="olho">Quem somos</p>
+        <h2 id="t-quem">Uma agência de construção e desenvolvimento de marcas.</h2>
+        <blockquote>Na JA, estratégia vira comunicação, e comunicação vira <span>valor para o negócio.</span></blockquote>
+      </div>
+      <div class="txt surge">
+        <p>A JA Brand Studio nasceu da convicção de que uma marca forte depende de clareza, posicionamento e consistência, e não apenas de boa comunicação visual ou presença constante nas redes.</p>
+        <p>Com mais de 15 anos de experiência, desenvolvemos projetos no Brasil e no exterior, incluindo marcas e empresas da Holanda, dos Estados Unidos e da Itália.</p>
+        <p>Nossa trajetória reúne branding, campanhas, produção audiovisual, eventos internacionais e grandes operações esportivas, com reconhecimento em premiações de comunicação das Unimeds do Brasil.</p>
+        <p>À frente da JA está uma equipe com experiência em estratégia, branding, marketing, produção e gestão de grandes projetos, reunindo visão criativa e capacidade de execução.</p>
+        <p><strong>Começamos entendendo seu negócio, seu público e seus objetivos. Só depois definimos como sua marca deve se posicionar, comunicar e crescer.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="servicos" aria-labelledby="t-servicos">
+    <div class="miolo">
+      <div class="dupla">
+        <div class="surge"><p class="olho">Nossos serviços</p><h2 id="t-servicos">Tudo o que sua marca precisa para crescer, em um só lugar.</h2></div>
+        <div class="txt surge"><p>Integramos diferentes especialidades para desenvolver soluções completas, de acordo com o momento e os objetivos de cada negócio.</p></div>
+      </div>
+      <div class="servicos">
+        <article class="surge"><span class="n">01</span><h3>Branding e identidade</h3><p>Construção de marca, identidade visual e verbal, arquitetura de marca, rebranding e naming.</p></article>
+        <article class="surge"><span class="n">02</span><h3>Estratégia e posicionamento</h3><p>Diagnóstico estratégico, planejamento de marketing, análise de concorrência, definição de público, posicionamento de mercado e direção de comunicação.</p></article>
+        <article class="surge"><span class="n">03</span><h3>Conteúdo e comunicação</h3><p>Fotografia, vídeo, roteiros, design gráfico, produção editorial, gestão de redes sociais, campanhas e comunicação institucional.</p></article>
+        <article class="surge"><span class="n">04</span><h3>Marketing e performance</h3><p>Marketing digital, tráfego pago, gestão de campanhas, estratégias de aquisição, geração de oportunidades, conversão e análise de desempenho.</p></article>
+        <article class="surge"><span class="n">05</span><h3>Tecnologia e plataformas</h3><p>Sites, plataformas e sistemas sob medida, com inscrição, pagamento, painéis de gestão, integrações e automações, pensados para as necessidades reais de cada operação.</p></article>
+        <article class="surge"><span class="n">06</span><h3>Eventos e grandes ativações</h3><p>Direção criativa, planejamento, comunicação e produção de eventos, campanhas promocionais, ativações de marca e experiências, do conceito à execução.</p></article>
+      </div>
+      <div class="processo surge">
+        <h3>Como trabalhamos</h3>
+        <ol><li><b>Diagnóstico</b></li><li><b>Estratégia</b></li><li><b>Execução</b></li><li><b>Performance</b></li></ol>
+        <p class="nota">Cada negócio tem necessidades e objetivos diferentes. Desenvolvemos projetos estratégicos para posicionar marcas e contratos recorrentes para acompanhar sua evolução, fortalecer sua comunicação e impulsionar resultados.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="clientes" aria-labelledby="t-clientes" style="border-top:1px solid var(--linha)">
+    <div class="miolo">
+      <div class="dupla">
+        <div class="surge"><p class="olho">Clientes e mercados</p><h2 id="t-clientes">Experiência em diferentes mercados.</h2></div>
+        <div class="txt surge"><p>Ao longo da nossa trajetória, tivemos a oportunidade de desenvolver projetos para marcas e empresas de diferentes segmentos, mercados e dimensões.</p></div>
+      </div>
+      <div class="mercados">
+        <article class="surge"><h3>Marcas internacionais</h3><ul><li>BCL</li><li>Artistic Nail Design</li><li>Milk Shake Hair</li><li>Reuzel</li><li>VAIRO</li></ul></article>
+        <article class="surge"><h3>Esporte e entretenimento</h3><ul><li>Liga Brasileira de Padel</li><li>Circuito de Corridas Unimed</li><li>Michael W. Smith</li><li>Robert-Jan Rietveld &amp; Leen</li></ul></article>
+        <article class="surge"><h3>Varejo e negócios</h3><ul><li>Atlântico Shopping</li><li>VAI</li></ul></article>
+        <article class="surge"><h3>Eventos e projetos especiais</h3><ul><li>CA Eventos</li><li>Holy Day</li><li>Beauty Fair</li><li>Rony Gabriel</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco cta" aria-labelledby="t-cta">
+    <div class="miolo dupla">
+      <div><p class="olho">Próximo passo</p><h2 id="t-cta">O próximo nível do seu negócio começa com uma estratégia.</h2></div>
+      <div class="txt">
+        <p>Sua empresa já construiu uma história. Agora é hora de fortalecer sua marca, estruturar seu marketing e abrir novas frentes de crescimento.</p>
+        <p>Em uma reunião de diagnóstico estratégico, entendemos seus desafios, identificamos oportunidades e avaliamos como branding, marketing e tecnologia podem acelerar os próximos passos da sua empresa.</p>
+        <a class="pilula" href="#contato">Agendar diagnóstico estratégico</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco contato" id="contato" aria-labelledby="t-contato">
+    <div class="miolo dupla">
+      <div class="surge">
+        <p class="olho">Contato</p>
+        <h2 id="t-contato">Vamos construir algo grande juntos.</h2>
+        <p style="margin-top:20px;color:#c4c4c4;max-width:460px">Conte um pouco sobre o seu negócio e o que você busca desenvolver. Nossa equipe entrará em contato para entender suas necessidades.</p>
+        <ul class="canais">
+          <li><span>WhatsApp</span><a data-contato="Olá! Vim pelo site da JA Brand Studio." data-whats-rotulo><span class="falta">número a definir</span></a></li>
+          <li><span>E-mail</span><a href="mailto:contato.jabrand@gmail.com">contato.jabrand@gmail.com</a></li>
+          <li><span>Instagram</span><a href="https://www.instagram.com/jabrandstudio/" target="_blank" rel="noopener">@jabrandstudio</a></li>
+          <li><span>Localização</span><span>Balneário Camboriú, SC</span></li>
+        </ul>
+      </div>
+      <form class="surge" data-form novalidate>
+        <label>Nome<input name="Nome" autocomplete="name" required></label>
+        <label>Empresa<input name="Empresa" autocomplete="organization"></label>
+        <label>Cargo<input name="Cargo" autocomplete="organization-title"></label>
+        <label>E-mail<input name="E-mail" type="email" autocomplete="email"></label>
+        <label>WhatsApp<input name="WhatsApp" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <label>Faturamento mensal aproximado
+          <select name="Faturamento mensal">
+            <option value="">Selecione</option>
+            <option>Até R$ 50 mil</option>
+            <option>R$ 50 mil a R$ 200 mil</option>
+            <option>R$ 200 mil a R$ 1 milhão</option>
+            <option>Acima de R$ 1 milhão</option>
+          </select>
+        </label>
+        <label class="cheio">Qual é o seu principal desafio hoje?<textarea name="Principal desafio"></textarea></label>
+        <label class="cheio">Como podemos ajudar?<textarea name="Como podemos ajudar"></textarea></label>
+        <button class="pilula" type="submit">Enviar mensagem</button>
+        <p class="aviso" data-aviso role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="miolo">
+    <div class="ass"><b>JA BRAND STUDIO</b><span>Branding, Marketing &amp; Technology</span><em>Estratégia que constrói marcas.</em></div>
+    <span class="mono">Balneário Camboriú, SC · © 2026</span>
+  </div>
+</footer>
+
+<script src="marca/marca.js"></script>
+<script src="casos.js"></script>
+<script src="caso.js"></script>
+<script src="contato.js"></script>
+<script>
+(function(){
+  document.querySelectorAll('[data-icone]').forEach(e=>e.innerHTML=window.JA_ICONE);
+  const C=window.JA_CASOS, porId=Object.fromEntries(C.map(c=>[c.id,c]));
+
+  // Atlântico Shopping (peças do Drive da JA, campanha de Natal)
+  const atlantico={id:'atlantico',cliente:'Atlântico Shopping',projeto:'Campanha de Natal e comunicação integrada',frentes:['Campanhas','Conteúdo','Tráfego pago'],cor:'#5A1216',
+    texto:'Estratégia integrada entre ambiente físico e digital, com campanhas sazonais, produção de conteúdo, gestão de redes sociais, direção criativa e tráfego pago.',
+    pecas:[1,2,3,4,5,6,7].map(n=>`assets/casos/atlantico/0${n}.jpg`)};
+
+  const P=[
+    {caso:atlantico, largo:true, capa:'assets/casos/atlantico/01.jpg', nome:'Atlântico Shopping', tags:'Campanhas · Conteúdo · Tráfego pago',
+     txt:'Estratégia integrada entre ambiente físico e digital, com campanhas sazonais, produção de conteúdo, gestão de redes sociais, direção criativa e tráfego pago para fortalecer a comunicação, gerar movimento e impulsionar vendas.', res:true},
+    {caso:porId['liga-padel'], capa:'assets/casos/liga-padel/01.jpg', pos:'62% 40%', nome:'Liga Brasileira de Padel', tags:'Marca · Comunicação · Conteúdo',
+     txt:'Estratégia de marca, posicionamento, comunicação e produção de conteúdo para fortalecer a presença da modalidade e desenvolver o ecossistema do padel no Brasil.', res:true},
+    {caso:porId['holy-day'], capa:'assets/casos/holy-day/01.jpg', inteira:true, nome:'Holy Day', tags:'Branding · Comunicação · Eventos',
+     txt:'Branding, comunicação e produção de eventos, conectando estratégia, experiência e grandes ativações.', res:true},
+    {nome:'Rony Gabriel', tags:'Identidade · Estratégia digital', txt:'Desenvolvimento de identidade, posicionamento, estratégia digital e comunicação integrada para um projeto político de alcance nacional.', res:true},
+    {nome:'Reuzel', tags:'Marca internacional', txt:'Experiência em projetos de comunicação e relacionamento com uma marca internacional do segmento de cuidados masculinos.'},
+    {nome:'CA Eventos', tags:'Grandes eventos', txt:'Produção e comunicação de grandes eventos e shows para públicos superiores a 10 mil pessoas.'}
+  ];
+  const L=P.filter(p=>p.caso).map(p=>p.caso);
+  const box=document.querySelector('[data-projetos]');
+  P.forEach(p=>{
+    const el=document.createElement(p.caso?'button':'article');
+    el.className='proj surge'+(p.largo?' largo':'')+(p.caso?'':' texto');
+    if(p.caso){ el.type='button'; el.style.setProperty('--cor',p.caso.cor); el.setAttribute('aria-label','Ver o projeto '+p.nome); }
+    const res=p.res?'<span class="res">Resultado: a inserir</span>':'';
+    el.innerHTML=(p.capa?`<div class="foto${p.inteira?' inteira':''}"><img src="${p.capa}" alt="${p.nome}" loading="lazy" style="object-position:${p.pos||'50% 50%'}"></div>`:'')+
+      `<div class="info"><div><span class="mono">${p.tags}</span><h3>${p.nome}</h3></div><p>${p.txt}</p>${p.caso?'<span class="ver">Ver projeto →</span>':''}${res}</div>`;
+    if(p.caso) el.onclick=()=>abrirCaso(L,L.indexOf(p.caso),'grade');
+    box.appendChild(el);
+  });
+
+  // número do WhatsApp nos canais, quando existir
+  if(window.JA_WHATS){ const a=document.querySelector('[data-whats-rotulo]'); a.textContent='+'+JA_WHATS.replace(/^(\d{2})(\d{2})(\d{4,5})(\d{4})$/,'$1 $2 $3-$4'); }
+  else { const a=document.querySelector('[data-whats-rotulo]'); a.removeAttribute('data-contato'); }
+
+  // formulário: monta a mensagem e abre o WhatsApp (ou e-mail, enquanto não houver número)
+  const f=document.querySelector('[data-form]'), aviso=document.querySelector('[data-aviso]');
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!f.Nome.value.trim()){ aviso.textContent='Preencha pelo menos o seu nome para a gente saber com quem falar.'; f.Nome.focus(); return; }
+    const linhas=[...new FormData(f)].filter(([,v])=>String(v).trim()).map(([k,v])=>`${k}: ${v}`);
+    const msg='Olá! Vim pelo site da JA Brand Studio.\n\n'+linhas.join('\n');
+    aviso.textContent=window.JA_WHATS?'Abrindo o WhatsApp com a sua mensagem…':'Abrindo o seu e-mail com a mensagem pronta…';
+    location.href=linkContato(msg);
+  });
+
+  // entrada suave
+  const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('on'); io.unobserve(x.target);} }),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.surge').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
